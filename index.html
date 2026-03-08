@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #333; }
+
+    nav {
+      background: #1a3a6b;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo { color: white; font-size: 20px; font-weight: bold; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul a { color: white; text-decoration: none; font-size: 14px; }
+    nav ul a:hover { text-decoration: underline; }
+
+    #hero {
+      background: #1a3a6b;
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+    }
+    #hero h1 { font-size: 34px; margin-bottom: 10px; }
+    #hero p { font-size: 16px; color: #ccd6e8; margin-bottom: 24px; }
+    #hero a {
+      background: #f0a500; color: #1a3a6b;
+      padding: 10px 24px; border-radius: 5px;
+      text-decoration: none; font-weight: bold; font-size: 14px;
+    }
+
+    .section { padding: 50px 24px; max-width: 900px; margin: 0 auto; border-bottom: 1px solid #e0e0e0; }
+    .section h2 { font-size: 24px; color: #1a3a6b; margin-bottom: 14px; }
+    .section p { font-size: 14px; line-height: 1.7; color: #555; }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .course-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 20px;
+      text-align: center;
+    }
+    .course-card .icon { font-size: 30px; margin-bottom: 8px; }
+    .course-card h3 { font-size: 16px; color: #1a3a6b; margin-bottom: 4px; }
+    .course-card p { font-size: 12px; color: #777; }
+
+    .steps { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .step { display: flex; align-items: flex-start; gap: 14px; }
+    .step .num {
+      background: #1a3a6b; color: white;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: bold; flex-shrink: 0;
+    }
+    .step p { font-size: 14px; color: #444; padding-top: 4px; }
+
+    footer {
+      background: #1a3a6b; color: #aac0df;
+      text-align: center; padding: 16px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      #hero h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">University</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#admission">Admission</a></li>
+  </ul>
+</nav>
+
+<div id="hero">
+  <h1>Welcome to University</h1>
+  <p>Quality education for a better tomorrow.</p>
+  <a href="#courses">Explore Courses</a>
+</div>
+
+<div class="section" id="about">
+  <h2>About Us</h2>
+  <p>University has been providing quality education since 1999. We have experienced faculty, modern classrooms, and a green campus with a library and sports facilities. We are NAAC A+ accredited with a 96% placement record.</p>
+</div>
+
+<div class="section" id="courses">
+  <h2>Courses Offered</h2>
+  <div class="course-list">
+    <div class="course-card">
+      <div class="icon">⚙️</div>
+      <h3>B.Tech</h3>
+      <p>4 Years</p>
+    </div>
+    <div class="course-card">
+      <div class="icon">📊</div>
+      <h3>BBA</h3>
+      <p>3 Years</p>
+    </div>
+    <div class="course-card">
+      <div class="icon">💻</div>
+      <h3>BCA</h3>
+      <p>3 Years</p>
+    </div>
+    <div class="course-card">
+      <div class="icon">🎯</div>
+      <h3>MBA</h3>
+      <p>2 Years</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="admission">
+  <h2>Admission Process</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><p>Fill out the online application form.</p></div>
+    <div class="step"><div class="num">2</div><p>Submit your entrance exam or merit score.</p></div>
+    <div class="step"><div class="num">3</div><p>Attend counselling and document verification.</p></div>
+    <div class="step"><div class="num">4</div><p>Pay the fee and confirm your seat.</p></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 University. All rights reserved.</p>
+</footer>
+
+<script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "a2ea1831-1c7c-4f3b-897c-697d78b72c62",
+    region: "au-syd",
+    serviceInstanceID: "1853c693-ed52-4908-8850-e93fc3523869",
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+
+</body>
+</html>
